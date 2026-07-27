@@ -8,7 +8,7 @@ Complete all questions by filling in the code chunks.
 This assessment will test your ability to work with `dplyr` for data manipulation and `ggplot2` for plotting.
 
 ```{r setp, include = FALSE}
-knitr::opts_chunk$set(echo = TRUE, eval = FALSE)
+knitr::opts_chunk$set(echo = TRUE, eval = TRUE)
 ```
 
 ---
@@ -35,9 +35,8 @@ head(flowers)
 How many observations (rows) are in the dataset?
 
 ```{r question-1}
-nrow(...)
-```
 nrow(flowers)
+```
 ---
 
 # Question 2 (3 points)
@@ -46,10 +45,9 @@ Display only the flowers that belong to the species `"setosa"`.
 
 ```{r question-2}
 flowers %>%
-  filter(...)
-```
-flowers %>%
   filter(Species == "setosa")
+```
+
 ---
 
 # Question 3 (3 points)
@@ -64,12 +62,10 @@ A flower should be classified as:
 ```{r question-3}
 flowers %>%
   mutate(
-    PetalSize = ifelse(..., ..., ...)
+    PetalSize = ifelse(Petal.Length >= 5, "Large", "Small")
   )
 ```
-flowers %>%
-  mutate(
-    PetalSize = ifelse(Petal.Length >= 5, "Large", "Small"))
+
 ---
 
 # Question 4 (3 points)
@@ -99,12 +95,10 @@ Then arrange the rows from **smallest Petal.Length to largest**.
 
 ```{r question-5}
 flowers %>%
-  select(...) %>%
-  arrange(...)
-```
-flowers %>%
   select(Species, Sepal.Length, Petal.Length) %>%
   arrange(Petal.Length)
+```
+
 ---
 
 # Question 6 (3 points)
@@ -115,11 +109,10 @@ Complete the code below to produce a scatterplot.
 - y-axis: `Petal.Length`
 
 ```{r question-6}
-ggplot(flowers, aes(x = ..., y = ...)) +
-  geom_point()
-```
 ggplot(flowers, aes(x = Sepal.Length, y = Petal.Length)) +
   geom_point()
+```
+
 ---
 
 # Question 7 (3 points)
@@ -132,15 +125,15 @@ Modify the plot from Question 6 so that:
 - Label the y-axis `"Petal Length (cm)"`
 
 ```{r question-7}
-ggplot(flowers, aes(x = ..., y = ..., colour = ...)) +
+ggplot(flowers, aes(x =Sepal.Length, y = Petal.Length, colour = Species)) +
   geom_point() +
   labs(
-    title = ...,
-    x = ...,
-    y = ...
+    title = 'Sepal Length vs Petal Length',
+    x = 'Sepal Length (cm)',
+    y = 'Petal Length (cm)'
   )
 ```
-ggplot(flowers, aes(x = Sepal.Length, y = Petal.Length)) +
+ggplot(flowers, aes(x = , y = )) +
   geom_point()
 ---
 
@@ -163,15 +156,6 @@ The function should:
 Your function should work for all three species. Make sure to add proper function documentation.
 
 ```{r bonus-question}
-plot_species <- function(...) {
-  ...
-}
-
-# Test your function
-print(plot_species("setosa"))
-print(plot_species("versicolor"))
-print(plot_species("virginica"))
-```
 plot_species <- function(species_name) {
   flowers %>%
     filter(Species == species_name) %>%
@@ -193,3 +177,4 @@ plot_species <- function(species_name) {
 print(plot_species("setosa"))
 print(plot_species("versicolor"))
 print(plot_species("virginica"))
+```
